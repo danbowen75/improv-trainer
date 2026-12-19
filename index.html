@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>YES, AND — Improv Thinking Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   YES, AND — dark neon theatre theme
+   ============================================================ */
+
+:root {
+  --bg:        #08070e;
+  --bg-2:      #0f0d1a;
+  --panel:     rgba(255,255,255,.045);
+  --panel-2:   rgba(255,255,255,.07);
+  --line:      rgba(255,255,255,.1);
+  --txt:       #f2eefb;
+  --muted:     #9b93b5;
+  --pink:      #ff2e88;
+  --violet:    #8b5cff;
+  --cyan:      #22e8e0;
+  --lime:      #c6ff4f;
+  --amber:     #ffb627;
+  --red:       #ff4d5e;
+  --r:         18px;
+  --shadow:    0 20px 60px rgba(0,0,0,.55);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bg-glow {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(900px 600px at 12% -5%, rgba(139,92,255,.30), transparent 65%),
+    radial-gradient(800px 520px at 92% 8%, rgba(255,46,136,.22), transparent 62%),
+    radial-gradient(900px 700px at 50% 110%, rgba(34,232,224,.14), transparent 60%),
+    var(--bg);
+}
+.bg-glow::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(circle at 50% 30%, #000 10%, transparent 75%);
+}
+
+/* ---------------- top bar ---------------- */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 14px clamp(16px, 4vw, 44px);
+  backdrop-filter: blur(14px);
+  background: rgba(8,7,14,.6);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.brand .mask { font-size: 30px; filter: drop-shadow(0 0 14px rgba(255,46,136,.6)); animation: sway 5s ease-in-out infinite; }
+@keyframes sway { 0%,100%{transform:rotate(-7deg)} 50%{transform:rotate(7deg)} }
+.brand h1 {
+  font-size: 21px; font-weight: 900; letter-spacing: 2px;
+  background: linear-gradient(92deg, var(--pink), var(--violet) 55%, var(--cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.brand .dot { color: var(--lime); -webkit-text-fill-color: var(--lime); }
+.brand p { font-size: 11px; color: var(--muted); letter-spacing: 3px; text-transform: uppercase; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.streak-chip {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--panel); border: 1px solid var(--line);
+  padding: 7px 13px; border-radius: 999px; font-size: 14px;
+}
+.streak-chip strong { color: var(--amber); }
+
+/* ---------------- buttons ---------------- */
+button { font-family: inherit; cursor: pointer; border: none; }
+
+.primary-btn {
+  background: linear-gradient(100deg, var(--pink), var(--violet));
+  color: #fff; font-weight: 700; font-size: 15px;
+  padding: 12px 24px; border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(255,46,136,.3);
+  transition: transform .15s, box-shadow .2s, filter .2s;
+}
+.primary-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(255,46,136,.45); filter: brightness(1.08); }
+.primary-btn:active { transform: translateY(0); }
+
+.secondary-btn {
+  background: var(--panel-2); color: var(--txt); font-weight: 600; font-size: 14px;
+  padding: 11px 20px; border-radius: 999px; border: 1px solid var(--line);
+  transition: background .2s, transform .15s, border-color .2s;
+}
+.secondary-btn:hover:not(:disabled) { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.26); transform: translateY(-2px); }
+
+.ghost-btn {
+  background: transparent; color: var(--muted); font-size: 13px; font-weight: 600;
+  padding: 9px 14px; border-radius: 999px; border: 1px solid transparent;
+  transition: color .2s, background .2s;
+}
+.ghost-btn:hover { color: var(--txt); background: var(--panel); }
+
+.big { font-size: 17px; padding: 15px 32px; }
+button:disabled { opacity: .35; cursor: not-allowed; }
+
+.chip {
+  background: var(--panel); border: 1px solid var(--line); color: var(--muted);
+  padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  transition: all .18s;
+}
+.chip:hover { color: var(--txt); border-color: rgba(255,255,255,.3); }
+.chip.on {
+  background: linear-gradient(100deg, rgba(255,46,136,.9), rgba(139,92,255,.9));
+  color: #fff; border-color: transparent;
+}
+
+/* ---------------- screens ---------------- */
+.screen { display: none; }
+.screen.active { display: block; animation: fade .35s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------------- hero ---------------- */
+.hero { text-align: center; padding: clamp(50px, 9vw, 96px) 20px 48px; max-width: 900px; margin: 0 auto; }
+.hero h2 { font-size: clamp(32px, 6.2vw, 62px); font-weight: 900; line-height: 1.05; letter-spacing: -1.5px; }
+.grad {
+  background: linear-gradient(95deg, var(--pink), var(--violet) 48%, var(--cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sub { color: var(--muted); font-size: clamp(15px, 2vw, 18px); max-width: 620px; margin: 20px auto 0; line-height: 1.6; }
+.hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+.mic-status {
+  margin: 20px auto 0; max-width: 560px; font-size: 14px; color: var(--muted);
+  padding: 0; max-height: 0; overflow: hidden; transition: all .3s;
+  border-radius: 12px; border: 1px solid transparent;
+}
+.mic-status.show { padding: 12px 16px; max-height: 140px; background: var(--panel); border-color: var(--line); }
+.mic-status.ok { color: var(--lime); }
+.mic-status.bad { color: var(--red); }
+
+/* ---------------- game grid ---------------- */
+.games-section { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 44px) 60px; }
+.section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 26px; }
+.section-head h3 { font-size: 22px; font-weight: 800; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 18px; }
+.game-card {
+  position: relative; text-align: left; color: var(--txt);
+  background: linear-gradient(165deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+  border: 1px solid var(--line); border-radius: var(--r);
+  padding: 24px 22px 56px; overflow: hidden;
+  transition: transform .22s cubic-bezier(.2,.8,.3,1), border-color .22s, box-shadow .22s;
+  animation: cardIn .45s both; animation-delay: var(--d);
+}
+@keyframes cardIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.game-card::before {
+  content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(400px 180px at 20% 0%, rgba(255,46,136,.22), transparent 70%);
+}
+.game-card:hover { transform: translateY(-6px); border-color: rgba(255,46,136,.5); box-shadow: 0 18px 44px rgba(0,0,0,.5); }
+.game-card:hover::before { opacity: 1; }
+.card-emoji { font-size: 34px; display: block; margin-bottom: 12px; }
+.game-card h4 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+.game-card p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.cat-pill {
+  position: absolute; top: 20px; right: 18px; font-size: 10px; letter-spacing: 1.4px;
+  text-transform: uppercase; color: var(--cyan); background: rgba(34,232,224,.1);
+  border: 1px solid rgba(34,232,224,.3); padding: 4px 9px; border-radius: 999px;
+}
+.play {
+  position: absolute; left: 22px; bottom: 20px; font-size: 13px; font-weight: 700;
+  color: var(--pink); opacity: .75; transition: .2s;
+}
+.game-card:hover .play { opacity: 1; transform: translateX(4px); }
+
+.foot { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 0 50px; }
+
+/* ---------------- game screen ---------------- */
+#game { max-width: 1280px; margin: 0 auto; padding: 22px clamp(14px, 3vw, 36px) 40px; }
+.game-top { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; flex-wrap: wrap; }
+.game-title { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 200px; }
+.g-emoji { font-size: 30px; }
+.game-title h3 { font-size: 20px; font-weight: 800; }
+.game-title p { font-size: 13px; color: var(--muted); }
+
+.timer-wrap { position: relative; width: 86px; height: 86px; flex-shrink: 0; }
+.timer-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 9; }
+.ring-fg {
+  fill: none; stroke: url(#g); stroke: var(--cyan); stroke-width: 9; stroke-linecap: round;
+  transition: stroke-dashoffset .12s linear, stroke .3s;
+  filter: drop-shadow(0 0 8px rgba(34,232,224,.6));
+}
+.ring-fg.danger { stroke: var(--red); filter: drop-shadow(0 0 10px rgba(255,77,94,.8)); animation: pulse .6s infinite; }
+@keyframes pulse { 50% { opacity: .5; } }
+.timer-text {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 25px; font-weight: 700;
+}
+
+/* ---------------- stage ---------------- */
+.stage-wrap { display: grid; grid-template-columns: 1fr 330px; gap: 20px; align-items: start; }
+.stage {
+  background: linear-gradient(170deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
+  border: 1px solid var(--line); border-radius: 24px;
+  min-height: 460px; position: relative; overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.stage::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(600px 280px at 50% -10%, rgba(139,92,255,.22), transparent 70%);
+  pointer-events: none;
+}
+.stage-inner {
+  position: relative; padding: 26px; min-height: 460px; max-height: 68vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 16px;
+  justify-content: center; justify-content: safe center;
+}
+.stage-inner::-webkit-scrollbar, .transcript::-webkit-scrollbar, .history::-webkit-scrollbar { width: 7px; }
+.stage-inner::-webkit-scrollbar-thumb, .transcript::-webkit-scrollbar-thumb, .history::-webkit-scrollbar-thumb { background: rgba(255,255,255,.16); border-radius: 9px; }
+
+.pre-roll { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.how { color: var(--muted); font-size: 16px; line-height: 1.65; max-width: 560px; }
+.duration-pick { display: flex; gap: 8px; }
+.tiny { font-size: 12px; color: rgba(155,147,181,.7); }
+
+.waiting-mic { text-align: center; color: var(--muted); font-size: 18px; animation: pulse 1.4s infinite; }
+
+.countdown {
+  font-size: 120px; font-weight: 900; text-align: center;
+  background: linear-gradient(100deg, var(--pink), var(--cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.countdown.pop { animation: popIn .5s ease; }
+@keyframes popIn { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+
+.prompt-slot { animation: slideIn .4s cubic-bezier(.2,.9,.3,1); }
+.prompt-slot.faded { opacity: .34; transform: scale(.94); transition: .4s; }
+.prompt-slot.first.faded { opacity: .6; transform: scale(.97); }
+@keyframes slideIn { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }
+
+.prompt-card {
+  background: rgba(255,255,255,.05); border: 1px solid var(--line);
+  border-left: 4px solid var(--violet); border-radius: 16px; padding: 22px 24px;
+  margin-bottom: 12px;
+}
+.prompt-card.sub { border-left-color: var(--cyan); }
+.prompt-card.twist { border-left-color: var(--amber); background: rgba(255,182,39,.08); }
+.prompt-card.grenade {
+  border-left-color: var(--pink); background: rgba(255,46,136,.1); text-align: center;
+  animation: flash .6s;
+}
+@keyframes flash { 0%,100% { box-shadow: none; } 40% { box-shadow: 0 0 0 4px rgba(255,46,136,.3); } }
+.prompt-label {
+  display: block; font-size: 11px; letter-spacing: 2.2px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px; font-weight: 700;
+}
+.prompt-text { font-size: clamp(19px, 2.6vw, 27px); font-weight: 700; line-height: 1.35; }
+.word-pop {
+  font-size: clamp(28px, 5vw, 46px); font-weight: 900; letter-spacing: -.5px;
+  background: linear-gradient(95deg, var(--pink), var(--amber));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.letter-pop {
+  font-size: clamp(60px, 11vw, 110px); font-weight: 900; line-height: 1;
+  font-family: 'JetBrains Mono', monospace;
+  background: linear-gradient(95deg, var(--cyan), var(--lime));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.img-stage { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+.prompt-img { width: 100%; max-height: 52vh; object-fit: cover; display: block; background: #15121f; }
+.img-badge {
+  position: absolute; left: 14px; bottom: 14px; background: rgba(8,7,14,.82);
+  backdrop-filter: blur(8px); border: 1px solid var(--line);
+  padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+}
+.img-badge.flash { background: linear-gradient(100deg, var(--pink), var(--violet)); border-color: transparent; }
+
+.newspaper {
+  background: #efe9dc; color: #14110c; border-radius: 14px; padding: 26px 28px;
+  border: 1px solid #bcae92; font-family: 'Outfit', serif; text-align: center;
+  transform: rotate(-.6deg);
+}
+.paper-head { font-size: 12px; letter-spacing: 5px; text-transform: uppercase; border-bottom: 2px solid #14110c; padding-bottom: 7px; display: inline-block; }
+.newspaper h2 { font-size: clamp(21px, 3.3vw, 34px); font-weight: 900; margin: 16px 0 10px; line-height: 1.2; }
+.newspaper p { font-size: 13px; font-style: italic; color: #554b36; }
+
+.connect-row { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.obj-card {
+  flex: 1; min-width: 160px; text-align: center; font-size: clamp(17px, 2.3vw, 24px); font-weight: 800;
+  background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 16px; padding: 26px 18px;
+}
+.link-icon { font-size: 28px; }
+.connect-sub { text-align: center; color: var(--muted); margin-top: 14px; font-size: 15px; }
+
+.game-controls { display: flex; gap: 12px; justify-content: center; margin-top: 20px; }
+
+/* ---------------- analyser ---------------- */
+.analyser {
+  background: linear-gradient(175deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+  border: 1px solid var(--line); border-radius: 22px; padding: 20px;
+  position: sticky; top: 90px;
+}
+.an-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.an-head h4 { font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.rec-dot { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.18); }
+.rec-dot.on { background: var(--red); box-shadow: 0 0 0 0 rgba(255,77,94,.7); animation: rec 1.4s infinite; }
+@keyframes rec { 70% { box-shadow: 0 0 0 10px rgba(255,77,94,0); } 100% { box-shadow: 0 0 0 0 rgba(255,77,94,0); } }
+
+.meter-row { margin-bottom: 18px; }
+.meter-label { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.vol-bars { display: flex; gap: 3px; align-items: flex-end; height: 34px; }
+.vol-bars i { flex: 1; height: 100%; border-radius: 3px; background: rgba(255,255,255,.08); transition: background .08s; }
+.vol-bars i.lit { background: linear-gradient(180deg, var(--cyan), var(--violet)); box-shadow: 0 0 8px rgba(34,232,224,.45); }
+.vol-bars i:nth-child(n+23).lit { background: linear-gradient(180deg, var(--amber), var(--pink)); box-shadow: 0 0 8px rgba(255,46,136,.5); }
+
+.an-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.an-stat { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 13px; padding: 12px; text-align: center; }
+.an-stat span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--cyan); }
+.an-stat.warn span { color: var(--amber); }
+.an-stat label { font-size: 10.5px; color: var(--muted); letter-spacing: .6px; }
+
+.transcript-box label { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 7px; }
+.transcript {
+  background: rgba(0,0,0,.3); border: 1px solid var(--line); border-radius: 13px;
+  padding: 13px; height: 130px; overflow-y: auto; font-size: 13.5px; line-height: 1.6; color: #cfc7e4;
+}
+.transcript em { color: rgba(155,147,181,.6); }
+
+.filler-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.ftag { font-size: 11.5px; background: rgba(255,182,39,.13); border: 1px solid rgba(255,182,39,.35); color: var(--amber); padding: 4px 10px; border-radius: 999px; }
+.an-note { font-size: 11.5px; color: rgba(155,147,181,.8); margin-top: 12px; line-height: 1.5; }
+
+/* ---------------- modals ---------------- */
+.modal-back {
+  position: fixed; inset: 0; z-index: 90; display: none;
+  background: rgba(4,3,9,.78); backdrop-filter: blur(9px);
+  padding: 24px; overflow-y: auto;
+}
+.modal-back.open { display: flex; align-items: center; justify-content: center; animation: fade .25s; }
+.modal {
+  background: linear-gradient(170deg, #17132a, #0d0a17);
+  border: 1px solid var(--line); border-radius: 26px;
+  padding: 34px; max-width: 620px; width: 100%; box-shadow: var(--shadow);
+  animation: modalIn .35s cubic-bezier(.2,.9,.3,1); max-height: 92vh; overflow-y: auto;
+}
+@keyframes modalIn { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }
+.modal h3 { font-size: 26px; font-weight: 900; text-align: center; margin-bottom: 6px; }
+.modal > p { text-align: center; color: var(--muted); font-size: 14px; }
+
+.results { text-align: center; }
+.score-ring-wrap { position: relative; width: 150px; height: 150px; margin: 0 auto 18px; }
+.score-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+.sr-bg { fill: none; stroke: rgba(255,255,255,.08); stroke-width: 11; }
+.sr-fg {
+  fill: none; stroke: var(--lime); stroke-width: 11; stroke-linecap: round;
+  transition: stroke-dashoffset 1.1s cubic-bezier(.2,.9,.3,1);
+  filter: drop-shadow(0 0 10px rgba(198,255,79,.55));
+}
+.score-num { position: absolute; inset: 0; display: grid; place-content: center; }
+.score-num strong { font-size: 46px; font-weight: 900; font-family: 'JetBrains Mono', monospace; }
+.score-num small { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); }
+
+.res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0; }
+.res-cell { background: rgba(255,255,255,.045); border: 1px solid var(--line); border-radius: 14px; padding: 14px 8px; }
+.res-cell strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 21px; color: var(--cyan); }
+.res-cell span { font-size: 11px; color: var(--muted); }
+
+.feedback { text-align: left; display: flex; flex-direction: column; gap: 9px; }
+.fb { display: flex; gap: 11px; align-items: flex-start; background: rgba(255,255,255,.035); border-radius: 12px; padding: 12px 14px; border-left: 3px solid var(--muted); }
+.fb.good { border-left-color: var(--lime); }
+.fb.bad { border-left-color: var(--amber); }
+.fb span { font-weight: 800; }
+.fb.good span { color: var(--lime); }
+.fb.bad span { color: var(--amber); }
+.fb p { font-size: 14px; line-height: 1.55; color: #ded7ef; }
+
+.tr-details { margin-top: 8px; background: rgba(0,0,0,.28); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.tr-details summary { cursor: pointer; font-size: 13px; color: var(--muted); font-weight: 600; }
+.tr-details p { margin-top: 10px; font-size: 13.5px; line-height: 1.65; color: #cfc7e4; }
+
+.modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+.mini-head { font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); margin: 18px 0 10px; }
+.history { display: flex; flex-direction: column; gap: 7px; max-height: 240px; overflow-y: auto; }
+.hist-row { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.035); border-radius: 11px; padding: 11px 14px; }
+.h-game { font-weight: 700; font-size: 14px; flex: 1; }
+.h-meta { font-size: 11.5px; color: var(--muted); }
+.h-score { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 17px; min-width: 34px; text-align: right; }
+.h-score.hi { color: var(--lime); } .h-score.mid { color: var(--amber); } .h-score.lo { color: var(--red); }
+.empty { color: var(--muted); grid-column: 1/-1; text-align: center; padding: 18px; }
+
+.help-list { text-align: left; display: flex; flex-direction: column; gap: 13px; margin: 20px 0; padding-left: 20px; }
+.help-list li { color: #ded7ef; font-size: 14.5px; line-height: 1.6; }
+.help-note { font-size: 13px; color: var(--muted); background: rgba(255,255,255,.04); border-radius: 12px; padding: 13px 15px; line-height: 1.6; }
+
+/* ---------------- toast ---------------- */
+.toast {
+  position: fixed; bottom: 26px; left: 50%; transform: translate(-50%, 140%);
+  background: #1b1630; border: 1px solid var(--line); color: var(--txt);
+  padding: 13px 22px; border-radius: 999px; font-size: 14px; z-index: 120;
+  transition: transform .35s cubic-bezier(.2,.9,.3,1); box-shadow: var(--shadow);
+}
+.toast.show { transform: translate(-50%, 0); }
+
+/* ---------------- responsive ---------------- */
+@media (max-width: 980px) {
+  .stage-wrap { grid-template-columns: 1fr; }
+  .analyser { position: static; }
+  .an-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 620px) {
+  .brand p { display: none; }
+  .an-grid { grid-template-columns: 1fr 1fr; }
+  .res-grid { grid-template-columns: 1fr 1fr; }
+  .timer-wrap { width: 68px; height: 68px; }
+  .timer-text { font-size: 20px; }
+  .modal { padding: 26px 20px; }
+  .stage-inner { padding: 18px; }
+}
+
+</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎭</text></svg>">
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<!-- ======================= HEADER ======================= -->
+<header class="topbar">
+  <div class="brand" id="brandHome">
+    <span class="mask">🎭</span>
+    <div>
+      <h1>YES, AND<span class="dot">.</span></h1>
+      <p>improv thinking trainer</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="streak-chip" title="Games completed today">
+      <span>🔥</span><strong id="streakCount">0</strong>
+    </div>
+    <button class="ghost-btn" id="statsBtn">📊 Stats</button>
+    <button class="ghost-btn" id="helpBtn">？ How</button>
+  </div>
+</header>
+
+<!-- ======================= LOBBY ======================= -->
+<main id="lobby" class="screen active">
+  <section class="hero">
+    <h2>Think fast. Talk faster.<br><span class="grad">Never be stuck for words again.</span></h2>
+    <p class="sub">Ten theatresports-style games that throw curveballs at you while a live speech analyser grades your flow, filler words and pace.</p>
+    <div class="hero-actions">
+      <button class="primary-btn big" id="randomGameBtn">🎲 Surprise me</button>
+      <button class="secondary-btn big" id="micTestBtn">🎙️ Test my mic</button>
+    </div>
+    <div class="mic-status" id="micStatus"></div>
+  </section>
+
+  <section class="games-section">
+    <div class="section-head">
+      <h3>Choose your game</h3>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="game-grid" id="gameGrid"></div>
+  </section>
+
+  <footer class="foot">
+    <p>Built for thinking on your feet. Mic audio never leaves your browser.</p>
+  </footer>
+</main>
+
+<!-- ======================= GAME SCREEN ======================= -->
+<main id="game" class="screen">
+  <div class="game-top">
+    <button class="ghost-btn" id="backBtn">← Games</button>
+    <div class="game-title">
+      <span class="g-emoji" id="gEmoji">🎭</span>
+      <div>
+        <h3 id="gName">Game</h3>
+        <p id="gTag">tagline</p>
+      </div>
+    </div>
+    <div class="timer-wrap">
+      <svg class="timer-ring" viewBox="0 0 120 120">
+        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+        <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+      </svg>
+      <div class="timer-text" id="timerText">60</div>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <div class="stage-inner" id="stageInner">
+        <div class="pre-roll" id="preRoll">
+          <p class="how" id="howToPlay"></p>
+          <div class="duration-pick" id="durationPick"></div>
+          <button class="primary-btn big" id="startBtn">▶ Start performing</button>
+          <p class="tiny">Tip: stand up. Commit to every choice. There are no mistakes.</p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="analyser" id="analyser">
+      <div class="an-head">
+        <h4>Live speech analyser</h4>
+        <span class="rec-dot" id="recDot"></span>
+      </div>
+      <div class="meter-row">
+        <div class="meter-label">Volume</div>
+        <div class="vol-bars" id="volBars"></div>
+      </div>
+      <div class="an-grid">
+        <div class="an-stat"><span id="statWpm">—</span><label>words / min</label></div>
+        <div class="an-stat"><span id="statWords">0</span><label>words said</label></div>
+        <div class="an-stat warn"><span id="statFillers">0</span><label>filler words</label></div>
+        <div class="an-stat"><span id="statPause">0.0s</span><label>longest pause</label></div>
+      </div>
+      <div class="transcript-box">
+        <label>Transcript</label>
+        <div class="transcript" id="transcript"><em>Your words will appear here…</em></div>
+      </div>
+      <div class="filler-tags" id="fillerTags"></div>
+      <p class="an-note" id="anNote"></p>
+    </aside>
+  </div>
+
+  <div class="game-controls">
+    <button class="secondary-btn" id="curveBtn" disabled>⚡ Curveball</button>
+    <button class="secondary-btn" id="stopBtn" disabled>■ Finish early</button>
+  </div>
+</main>
+
+<!-- ======================= RESULTS ======================= -->
+<div class="modal-back" id="resultsModal">
+  <div class="modal results">
+    <div class="score-ring-wrap">
+      <svg viewBox="0 0 140 140" class="score-ring">
+        <circle class="sr-bg" cx="70" cy="70" r="60"></circle>
+        <circle class="sr-fg" id="srFg" cx="70" cy="70" r="60"></circle>
+      </svg>
+      <div class="score-num"><strong id="scoreNum">0</strong><small>score</small></div>
+    </div>
+    <h3 id="resultTitle">Nice work!</h3>
+    <p id="resultBlurb"></p>
+    <div class="res-grid" id="resGrid"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="modal-actions">
+      <button class="primary-btn" id="againBtn">↻ Run it again</button>
+      <button class="secondary-btn" id="nextGameBtn">🎲 New game</button>
+      <button class="ghost-btn" id="closeResults">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= STATS ======================= -->
+<div class="modal-back" id="statsModal">
+  <div class="modal">
+    <h3>📊 Your training stats</h3>
+    <div class="res-grid" id="statsGrid"></div>
+    <h4 class="mini-head">Recent sessions</h4>
+    <div class="history" id="history"></div>
+    <div class="modal-actions">
+      <button class="secondary-btn" id="clearStats">Clear history</button>
+      <button class="ghost-btn modal-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= HELP ======================= -->
+<div class="modal-back" id="helpModal">
+  <div class="modal">
+    <h3>？ How this works</h3>
+    <ol class="help-list">
+      <li><strong>Pick a game.</strong> Each one attacks a different improv muscle — storytelling, justification, status, word play.</li>
+      <li><strong>Hit start and talk out loud.</strong> Really out loud. The browser listens through your mic and transcribes locally.</li>
+      <li><strong>Handle the curveballs.</strong> Most games throw new prompts, words or emotions at you mid-flow. Incorporate them instantly — never block.</li>
+      <li><strong>Read your analysis.</strong> You get words-per-minute, filler-word count, longest dead-air pause, vocabulary variety and an overall score.</li>
+    </ol>
+    <p class="help-note">Speech recognition works best in <strong>Chrome</strong> or <strong>Edge</strong>. If your browser doesn't support it, the games still run — you just get timing and volume feedback instead of a transcript.</p>
+    <div class="modal-actions"><button class="primary-btn modal-close">Got it</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---- games.js ---- */
+/* ============================================================
+   YES, AND — game definitions + prompt banks
+   ============================================================ */
+
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const shuffle = (a) => a.slice().sort(() => Math.random() - 0.5);
+
+/* ---------- content banks ---------- */
+
+const BANK = {
+  imageTopics: [
+    'nature', 'city', 'people', 'animals', 'technology', 'food', 'street',
+    'architecture', 'travel', 'abstract', 'vintage', 'night', 'ocean', 'market'
+  ],
+
+  products: [
+    'a toaster that only works when you compliment it',
+    'socks that gossip about your day',
+    'an umbrella for emotional weather',
+    'a pet rock with separation anxiety',
+    'noise-cancelling headphones for your thoughts',
+    'a dating app exclusively for houseplants',
+    'self-folding laundry that judges your taste',
+    'a smart mirror that negotiates on your behalf',
+    'a subscription box of other people’s regrets',
+    'glasses that let you see WiFi',
+    'a kettle that boils only when you are honest',
+    'shoes that remember where you’ve been and tell people',
+    'a pillow that records your dreams badly',
+    'an alarm clock that roasts you awake',
+    'a fridge that runs a small democracy',
+    'bluetooth cutlery',
+    'a car that refuses to drive to work',
+    'a candle that smells like your childhood bedroom',
+    'a helmet that translates dog barks into legal advice',
+    'a bank account that only your future self can access'
+  ],
+
+  pitchTwists: [
+    'Your product has just been banned in three countries. Explain why that’s a feature.',
+    'Your biggest competitor is a 9-year-old with a lemonade stand.',
+    'The prototype injured a celebrity last week.',
+    'It only works underwater. Lean in.',
+    'Investors just asked about the smell.',
+    'You must now explain the pricing — and it is outrageous.',
+    'The name has to be changed, live, right now.',
+    'A rival just launched the exact same thing yesterday.',
+    'Reveal the dark origin story of how you invented it.',
+    'It has achieved sentience. Address the room.',
+    'You need to explain the recall. There was a recall.',
+    'Pivot: it is now for babies.'
+  ],
+
+  expertise: [
+    'professional cloud namer',
+    'escalator safety historian',
+    'competitive napping coach',
+    'the world’s leading expert on queue psychology',
+    'a retired stunt double for garden gnomes',
+    'the inventor of the second-best sandwich',
+    'a translator for furious seagulls',
+    'a luxury pothole designer',
+    'the last remaining fax machine technician',
+    'an elevator-music composer with regrets',
+    'a forensic analyst of other people’s shopping lists',
+    'the head curator of the Museum of Lost Socks',
+    'a sleep consultant for racehorses',
+    'a professional apologiser for large corporations',
+    'the chief architect of IKEA instruction drawings'
+  ],
+
+  interviewQs: [
+    'How did you first get into this field?',
+    'What’s the most dangerous part of your job?',
+    'Who is your biggest rival and why do you hate them?',
+    'What’s a common myth the public believes?',
+    'Walk us through your worst day on the job.',
+    'What does the future of your industry look like?',
+    'Is it true what they said about you in the papers?',
+    'What advice would you give a beginner?',
+    'What’s the one thing you refuse to do?',
+    'How has technology ruined everything?',
+    'Describe the award you were unfairly denied.',
+    'What do your family think of your work?'
+  ],
+
+  topics: [
+    'the first time you were truly embarrassed',
+    'why Mondays are a conspiracy',
+    'the secret life of your neighbour',
+    'the greatest sandwich ever constructed',
+    'how you accidentally became a local legend',
+    'the day the internet went down forever',
+    'your relationship with a specific household object',
+    'why you should never trust a calm pigeon',
+    'the worst holiday in recorded history',
+    'a childhood fear you never outgrew',
+    'the unwritten rules of public transport',
+    'the time you met someone famous (badly)',
+    'why your last job ended',
+    'the strangest thing you’ve found in a drawer',
+    'a feud between you and a machine'
+  ],
+
+  words: [
+    'pineapple', 'betrayal', 'velvet', 'submarine', 'grandmother', 'tungsten',
+    'avalanche', 'paperwork', 'moustache', 'gravity', 'lasagne', 'firefly',
+    'mortgage', 'tambourine', 'penguin', 'lighthouse', 'dentist', 'thunder',
+    'spreadsheet', 'carnival', 'cathedral', 'eyebrow', 'glacier', 'podcast',
+    'sardine', 'wizardry', 'landlord', 'trampoline', 'quicksand', 'yoghurt',
+    'blueprint', 'hedgehog', 'cardigan', 'volcano', 'inheritance', 'barnacle'
+  ],
+
+  emotions: [
+    'overjoyed', 'suspicious', 'heartbroken', 'furious', 'terrified', 'smug',
+    'nostalgic', 'confused', 'seductive', 'panicked', 'bored to death',
+    'wildly over-caffeinated', 'deeply disappointed', 'religiously inspired',
+    'paranoid', 'flirtatious', 'grief-stricken', 'triumphant'
+  ],
+
+  genres: [
+    'film noir', 'romantic comedy', 'horror', 'nature documentary',
+    'Shakespearean tragedy', 'sports commentary', 'children’s bedtime story',
+    'courtroom drama', 'sci-fi epic', 'true crime podcast', 'western',
+    'infomercial', 'heist thriller', 'soap opera', 'fairy tale'
+  ],
+
+  storySeeds: [
+    'A locked door at the end of the hallway.',
+    'The last bus of the night never arrived.',
+    'She found a key sewn into the lining of her coat.',
+    'Nobody in town would say his name out loud.',
+    'The package was addressed to someone who died in 1974.',
+    'It started with a knock at 3am.',
+    'The lighthouse hadn’t worked in years. Tonight it did.',
+    'He inherited a house, and a warning.',
+    'The dog came home alone.',
+    'Every photo in the album had the same stranger in it.',
+    'The town clock struck thirteen.',
+    'There was one seat left on the train, and it was wet.'
+  ],
+
+  scandals: [
+    'LOCAL HERO CAUGHT SELLING FAKE MOON ROCKS',
+    'CEO ADMITS COMPANY MASCOT HAS BEEN MISSING FOR 6 YEARS',
+    'MAYOR’S "CHARITY MARATHON" WAS ACTUALLY A GETAWAY',
+    'BELOVED CHEF ACCUSED OF REHEATING EVERYTHING',
+    'ASTRONAUT NEVER LEFT THE CARPARK',
+    'AIRLINE CONFIRMS IT HAS "LOST" AN ENTIRE PLANE SEAT CLASS',
+    'OLYMPIC ARCHER WAS USING A VERY SMALL CROSSBOW',
+    'PRINCIPAL CAUGHT RUNNING UNDERGROUND MARBLE CARTEL',
+    'TECH FOUNDER’S AI WAS JUST HIS COUSIN TYPING FAST',
+    'WEATHER PRESENTER ADMITS TO "VIBES-BASED FORECASTING"'
+  ],
+
+  reporterQs: [
+    'Who knew, and when did they know it?',
+    'Will you be resigning today?',
+    'What do you say to the families affected?',
+    'Why were the documents shredded?',
+    'Can you confirm the footage is real?',
+    'Is it true your brother was involved?',
+    'How much money are we talking about?',
+    'Were you aware of the smell?',
+    'Why did you flee the country on Tuesday?',
+    'Do you deny the existence of the second basement?',
+    'What is your relationship with the goat?'
+  ],
+
+  lists: [
+    'five things you’d find in a wizard’s bin',
+    'five bad names for a cruise ship',
+    'five rejected Olympic sports',
+    'five things you should never microwave',
+    'five terrible superpowers',
+    'five excuses for being late to your own wedding',
+    'five items in a spy’s glovebox',
+    'five worst gifts for a new baby',
+    'five reasons the meeting ran long',
+    'five things found in the deepest pocket of a coat',
+    'five rules of an underground pancake club',
+    'five signs your houseplant hates you',
+    'five rejected flavours of ice cream',
+    'five things to never say in a lift'
+  ],
+
+  objects: [
+    'a rusted bicycle', 'a wedding ring', 'a vending machine', 'a lighthouse',
+    'a tax return', 'a trampoline', 'a stolen violin', 'a submarine hatch',
+    'a jar of pickles', 'a hospital bracelet', 'a karaoke machine',
+    'an old answering machine', 'a pair of ice skates', 'a cursed teapot',
+    'a bus timetable', 'a grandfather clock', 'a half-eaten wedding cake',
+    'a police sketch', 'a fishing boat', 'a single shoe on the motorway'
+  ],
+
+  justify: [
+    'Why are you holding that?',
+    'Why are you here at 4am?',
+    'Why is it wet?',
+    'Why did you lie about it?',
+    'Why does your mother know about this?',
+    'Why is there a second one?',
+    'Why did you bury it?',
+    'Why did you bring it to work?'
+  ]
+};
+
+/* ---------- helpers for building stage content ---------- */
+
+function imgUrl() {
+  const seed = Math.floor(Math.random() * 100000);
+  return `https://picsum.photos/seed/${seed}/1000/680`;
+}
+
+function bigCard(label, text, cls = '') {
+  return `<div class="prompt-card ${cls}">
+            <span class="prompt-label">${label}</span>
+            <p class="prompt-text">${text}</p>
+          </div>`;
+}
+
+/* ---------- the ten games ---------- */
+
+const GAMES = [
+  {
+    id: 'image-story',
+    name: 'Picture This',
+    emoji: '🖼️',
+    tag: 'Random image → instant story',
+    cat: 'Storytelling',
+    how: 'A random photograph appears. Start telling its story immediately — who, what, why. Every 20 seconds a brand new image lands and your story must absorb it without breaking.',
+    durations: [60, 90, 120],
+    autoCurve: 20,
+    curveLabel: 'New image',
+    replace: true,
+    start() {
+      return `<div class="img-stage"><img src="${imgUrl()}" alt="improv prompt image" class="prompt-img" referrerpolicy="no-referrer"><span class="img-badge">Tell its story</span></div>`;
+    },
+    curve() {
+      return `<div class="img-stage"><img src="${imgUrl()}" alt="improv prompt image" class="prompt-img" referrerpolicy="no-referrer"><span class="img-badge flash">Same story. New image.</span></div>`;
+    }
+  },
+
+  {
+    id: 'pitch-it',
+    name: 'Pitch It!',
+    emoji: '💡',
+    tag: 'Sell the unsellable',
+    cat: 'Justification',
+    how: 'You are on stage at a product launch. Pitch the ridiculous invention with total conviction — features, market, tagline. Twists will be thrown at you that you must sell as advantages.',
+    durations: [60, 90, 120],
+    autoCurve: 25,
+    curveLabel: 'Throw a twist',
+    start() { return bigCard('Pitch this product', pick(BANK.products)); },
+    curve() { return bigCard('Twist', pick(BANK.pitchTwists), 'twist'); }
+  },
+
+  {
+    id: 'expert',
+    name: 'Ask The Expert',
+    emoji: '🎓',
+    tag: 'You are the world authority',
+    cat: 'Character',
+    how: 'You are a world-renowned expert in something absurd. Answer every interview question with authority, specifics and zero hesitation. Never admit you don’t know.',
+    durations: [60, 90, 120],
+    autoCurve: 18,
+    curveLabel: 'Next question',
+    start() {
+      return bigCard('You are', pick(BANK.expertise)) +
+             bigCard('First question', pick(BANK.interviewQs), 'sub');
+    },
+    curve() { return bigCard('Interviewer asks', pick(BANK.interviewQs), 'twist'); }
+  },
+
+  {
+    id: 'word-grenade',
+    name: 'Word Grenade',
+    emoji: '💣',
+    tag: 'Catch the word, use it now',
+    cat: 'Word Play',
+    how: 'Talk about your topic. Every 12 seconds a random word is lobbed in. You must use it in your very next sentence and keep going as if it was always the plan.',
+    durations: [60, 90, 120],
+    autoCurve: 12,
+    curveLabel: 'Drop a word',
+    start() { return bigCard('Talk about', pick(BANK.topics)); },
+    curve() { return `<div class="prompt-card grenade"><span class="prompt-label">Use this word NOW</span><p class="word-pop">${pick(BANK.words)}</p></div>`; }
+  },
+
+  {
+    id: 'emotion-coaster',
+    name: 'Emotional Rollercoaster',
+    emoji: '🎢',
+    tag: 'Same story, new emotion',
+    cat: 'Character',
+    how: 'Keep telling one continuous story, but every time the emotion changes you must switch instantly — voice, body, everything. The content continues; the feeling flips.',
+    durations: [60, 90, 120],
+    autoCurve: 15,
+    curveLabel: 'Switch emotion',
+    start() {
+      return bigCard('Your story', pick(BANK.topics)) +
+             `<div class="prompt-card sub"><span class="prompt-label">Starting emotion</span><p class="word-pop">${pick(BANK.emotions)}</p></div>`;
+    },
+    curve() { return `<div class="prompt-card grenade"><span class="prompt-label">Now play it</span><p class="word-pop">${pick(BANK.emotions)}</p></div>`; }
+  },
+
+  {
+    id: 'genre-switch',
+    name: 'Genre Switch',
+    emoji: '🎬',
+    tag: 'One story, many styles',
+    cat: 'Storytelling',
+    how: 'Begin the story from the seed line. On every switch, re-tell the next beat in a totally different genre — language, rhythm and clichés included. The plot never restarts.',
+    durations: [60, 90, 120],
+    autoCurve: 20,
+    curveLabel: 'Switch genre',
+    start() {
+      return bigCard('Story seed', pick(BANK.storySeeds)) +
+             `<div class="prompt-card sub"><span class="prompt-label">Genre</span><p class="word-pop">${pick(BANK.genres)}</p></div>`;
+    },
+    curve() { return `<div class="prompt-card grenade"><span class="prompt-label">Genre change</span><p class="word-pop">${pick(BANK.genres)}</p></div>`; }
+  },
+
+  {
+    id: 'alphabet',
+    name: 'Alphabet Challenge',
+    emoji: '🔤',
+    tag: 'A, B, C… don’t stall',
+    cat: 'Word Play',
+    how: 'Tell a story where each new sentence begins with the next letter of the alphabet. The current letter is shown huge — advance it yourself with the button, or let it auto-advance.',
+    durations: [60, 90, 120],
+    autoCurve: 8,
+    curveLabel: 'Next letter',
+    start() {
+      this._i = Math.floor(Math.random() * 10);
+      return bigCard('Scene', pick(BANK.storySeeds)) +
+             `<div class="prompt-card sub"><span class="prompt-label">Start your sentence with</span><p class="letter-pop">${String.fromCharCode(65 + (this._i % 26))}</p></div>`;
+    },
+    curve() {
+      this._i = (this._i + 1) % 26;
+      return `<div class="prompt-card grenade"><span class="prompt-label">Next sentence starts with</span><p class="letter-pop">${String.fromCharCode(65 + this._i)}</p></div>`;
+    }
+  },
+
+  {
+    id: 'press',
+    name: 'Press Conference',
+    emoji: '🎙️',
+    tag: 'Defend the indefensible',
+    cat: 'Justification',
+    how: 'A scandalous headline has broken and you are at the podium. Open with a statement, then field hostile questions. Deny nothing outright — justify everything.',
+    durations: [60, 90, 120],
+    autoCurve: 16,
+    curveLabel: 'Reporter shouts',
+    start() {
+      return `<div class="newspaper"><span class="paper-head">THE DAILY STITCH-UP</span><h2>${pick(BANK.scandals)}</h2><p>You have 10 seconds to prepare a statement.</p></div>`;
+    },
+    curve() { return bigCard('Reporter', '“' + pick(BANK.reporterQs) + '”', 'twist'); }
+  },
+
+  {
+    id: 'rapid-fire',
+    name: 'Rapid Fire Lists',
+    emoji: '⚡',
+    tag: 'No thinking allowed',
+    cat: 'Speed',
+    how: 'Name the five things out loud as fast as you possibly can. Quality is irrelevant — speed is everything. A new list arrives every 12 seconds whether you finished or not.',
+    durations: [45, 60, 90],
+    autoCurve: 12,
+    curveLabel: 'Next list',
+    start() { return bigCard('Name', pick(BANK.lists)); },
+    curve() { return bigCard('Name', pick(BANK.lists), 'twist'); }
+  },
+
+  {
+    id: 'connection',
+    name: 'The Connection',
+    emoji: '🔗',
+    tag: 'Two objects, one truth',
+    cat: 'Justification',
+    how: 'Two unrelated objects are shown. Explain — with complete confidence — the hidden connection between them. Then answer the suspicious questions about it.',
+    durations: [60, 90, 120],
+    autoCurve: 20,
+    curveLabel: 'Press me',
+    start() {
+      const [a, b] = shuffle(BANK.objects).slice(0, 2);
+      return `<div class="connect-row">
+                <div class="obj-card">${a}</div>
+                <div class="link-icon">🔗</div>
+                <div class="obj-card">${b}</div>
+              </div>
+              <p class="connect-sub">What is the connection? Be specific. Be certain.</p>`;
+    },
+    curve() {
+      const coin = Math.random() < 0.5;
+      return coin
+        ? bigCard('They ask', '“' + pick(BANK.justify) + '”', 'twist')
+        : `<div class="prompt-card grenade"><span class="prompt-label">A third object appears</span><p class="word-pop">${pick(BANK.objects)}</p></div>`;
+    }
+  }
+];
+
+const CATEGORIES = ['All', ...Array.from(new Set(GAMES.map(g => g.cat)))];
+
+</script>
+<script>
+/* ---- analyser.js ---- */
+/* ============================================================
+   Live speech analyser — mic volume, pauses, transcript metrics
+   Everything runs locally in the browser.
+   ============================================================ */
+
+const FILLERS = [
+  'um', 'umm', 'uh', 'uhh', 'erm', 'er', 'ah', 'hmm', 'mmm',
+  'like', 'basically', 'actually', 'literally', 'obviously',
+  'right', 'okay', 'anyway', 'whatever', 'stuff', 'things'
+];
+const FILLER_PHRASES = [
+  'you know', 'i mean', 'sort of', 'kind of', 'kinda', 'sorta',
+  'i guess', 'or something', 'and stuff', 'you see', 'to be honest'
+];
+
+class SpeechAnalyser {
+  constructor() {
+    this.supported = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+    this.running = false;
+    this.onUpdate = () => {};
+    this.reset();
+  }
+
+  reset() {
+    this.finalText = '';
+    this.interimText = '';
+    this.startTime = 0;
+    this.elapsed = 0;
+    this.level = 0;
+    this.longestPause = 0;
+    this.silenceStart = null;
+    this.speakingMs = 0;
+    this.sampleCount = 0;
+    this.loudSamples = 0;
+    this.micOk = false;
+    this.error = '';
+  }
+
+  async start() {
+    this.reset();
+    this.running = true;
+    this.startTime = performance.now();
+
+    try {
+      this.stream = await Promise.race([
+        navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true }
+        }),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 15000))
+      ]);
+      this.micOk = true;
+      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = this.ctx.createMediaStreamSource(this.stream);
+      this.node = this.ctx.createAnalyser();
+      this.node.fftSize = 1024;
+      this.node.smoothingTimeConstant = 0.6;
+      src.connect(this.node);
+      this.buf = new Uint8Array(this.node.fftSize);
+      this._loop();
+    } catch (e) {
+      this.micOk = false;
+      this.error = 'Microphone unavailable — games still work, but no voice analysis.';
+    }
+
+    if (this.supported) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const r = new SR();
+      r.continuous = true;
+      r.interimResults = true;
+      r.lang = navigator.language || 'en-US';
+      r.onresult = (ev) => {
+        let interim = '';
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const t = ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) this.finalText += t + ' ';
+          else interim += t;
+        }
+        this.interimText = interim;
+        this.onUpdate(this.metrics());
+      };
+      r.onerror = (e) => {
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+          this.error = 'Mic permission blocked — allow it to get a transcript.';
+        }
+      };
+      r.onend = () => { if (this.running) { try { r.start(); } catch (_) {} } };
+      this.rec = r;
+      try { r.start(); } catch (_) {}
+    } else {
+      this.error = 'This browser has no speech recognition. Try Chrome or Edge for transcripts.';
+    }
+  }
+
+  _loop() {
+    if (!this.running) return;
+    this.node.getByteTimeDomainData(this.buf);
+    let sum = 0;
+    for (let i = 0; i < this.buf.length; i++) {
+      const v = (this.buf[i] - 128) / 128;
+      sum += v * v;
+    }
+    const rms = Math.sqrt(sum / this.buf.length);
+    this.level = Math.min(1, rms * 6);
+
+    const now = performance.now();
+    this.sampleCount++;
+    if (this.level > 0.07) {
+      this.loudSamples++;
+      if (this.silenceStart) {
+        const gap = (now - this.silenceStart) / 1000;
+        if (gap > this.longestPause) this.longestPause = gap;
+        this.silenceStart = null;
+      }
+    } else if (!this.silenceStart) {
+      this.silenceStart = now;
+    } else {
+      const gap = (now - this.silenceStart) / 1000;
+      if (gap > this.longestPause) this.longestPause = gap;
+    }
+
+    this._raf = requestAnimationFrame(() => this._loop());
+  }
+
+  /* Zero the clock & counters once the performance actually begins
+     (the mic is opened earlier so the permission prompt doesn't eat the timer). */
+  markStart() {
+    this.startTime = performance.now();
+    this.finalText = '';
+    this.interimText = '';
+    this.longestPause = 0;
+    this.silenceStart = null;
+    this.sampleCount = 0;
+    this.loudSamples = 0;
+  }
+
+  get text() { return (this.finalText + ' ' + this.interimText).trim(); }
+
+  metrics() {
+    const secs = Math.max(1, (performance.now() - this.startTime) / 1000);
+    const clean = this.text.toLowerCase().replace(/[^a-z' ]/g, ' ');
+    const words = clean.split(/\s+/).filter(Boolean);
+    const unique = new Set(words);
+
+    let fillerCount = 0;
+    const found = {};
+    words.forEach(w => {
+      if (FILLERS.includes(w)) { fillerCount++; found[w] = (found[w] || 0) + 1; }
+    });
+    FILLER_PHRASES.forEach(p => {
+      const m = clean.match(new RegExp('\\b' + p + '\\b', 'g'));
+      if (m) { fillerCount += m.length; found[p] = (found[p] || 0) + m.length; }
+    });
+
+    const talkRatio = this.sampleCount ? this.loudSamples / this.sampleCount : 0;
+
+    return {
+      seconds: secs,
+      words: words.length,
+      wpm: words.length ? Math.round((words.length / secs) * 60) : 0,
+      unique: unique.size,
+      variety: words.length ? unique.size / words.length : 0,
+      fillers: fillerCount,
+      fillerMap: found,
+      longestPause: this.longestPause,
+      talkRatio,
+      level: this.level,
+      transcript: this.text,
+      micOk: this.micOk,
+      hasTranscript: this.supported && words.length > 0,
+      error: this.error
+    };
+  }
+
+  stop() {
+    this.running = false;
+    if (this._raf) cancelAnimationFrame(this._raf);
+    if (this.rec) { try { this.rec.onend = null; this.rec.stop(); } catch (_) {} }
+    if (this.stream) this.stream.getTracks().forEach(t => t.stop());
+    if (this.ctx && this.ctx.state !== 'closed') { try { this.ctx.close(); } catch (_) {} }
+    return this.metrics();
+  }
+}
+
+/* ---------- scoring ---------- */
+
+function scoreRun(m) {
+  const notes = [];
+  let score = 0;
+
+  // Fluency — words per minute (sweet spot ~130-170)
+  let fluency;
+  if (!m.hasTranscript) {
+    fluency = Math.round(Math.min(1, m.talkRatio / 0.6) * 30);
+    notes.push({ good: m.talkRatio > 0.5, text: m.talkRatio > 0.5
+      ? 'You kept the air full of sound — good commitment.'
+      : 'Lots of dead air. Keep making offers even when you have nothing.' });
+  } else if (m.wpm < 90) {
+    fluency = 16; notes.push({ good: false, text: `At ${m.wpm} wpm you're deliberate — but improv rewards momentum. Push the pace.` });
+  } else if (m.wpm < 125) {
+    fluency = 24; notes.push({ good: true, text: `${m.wpm} wpm is a calm, listenable pace. Nice control.` });
+  } else if (m.wpm <= 180) {
+    fluency = 30; notes.push({ good: true, text: `${m.wpm} wpm — right in the energetic sweet spot.` });
+  } else {
+    fluency = 20; notes.push({ good: false, text: `${m.wpm} wpm is a sprint. Breathe; let ideas land.` });
+  }
+  score += fluency;
+
+  // Flow — longest pause
+  let flow;
+  const p = m.longestPause;
+  if (p < 1.2) { flow = 25; notes.push({ good: true, text: 'Almost no hesitation — you never stalled.' }); }
+  else if (p < 2.5) { flow = 20; notes.push({ good: true, text: `Longest pause was ${p.toFixed(1)}s. Perfectly natural.` }); }
+  else if (p < 4) { flow = 12; notes.push({ good: false, text: `You froze for ${p.toFixed(1)}s. Next time say literally anything — justify it after.` }); }
+  else { flow = 5; notes.push({ good: false, text: `A ${p.toFixed(1)}s silence killed the scene. Momentum beats perfection.` }); }
+  score += flow;
+
+  // Clean speech — fillers per 100 words
+  let clean = 20;
+  if (m.hasTranscript) {
+    const per100 = (m.fillers / Math.max(1, m.words)) * 100;
+    if (per100 < 2) { clean = 25; notes.push({ good: true, text: 'Remarkably clean — barely a filler word.' }); }
+    else if (per100 < 5) { clean = 19; notes.push({ good: true, text: `${m.fillers} filler words. Tidy enough.` }); }
+    else if (per100 < 9) { clean = 12; notes.push({ good: false, text: `${m.fillers} fillers (${per100.toFixed(1)} per 100 words). Swap them for a silent beat.` }); }
+    else { clean = 6; notes.push({ good: false, text: `Fillers are dominating — ${per100.toFixed(1)} per 100 words. Hunt your top offender.` }); }
+  }
+  score += clean;
+
+  // Richness — vocabulary variety + volume
+  let rich = 10;
+  if (m.hasTranscript && m.words > 25) {
+    if (m.variety > 0.62) { rich = 20; notes.push({ good: true, text: 'Rich, varied vocabulary — you avoided looping.' }); }
+    else if (m.variety > 0.48) { rich = 15; notes.push({ good: true, text: 'Decent word variety. Reach for stranger specifics.' }); }
+    else { rich = 8; notes.push({ good: false, text: 'You repeated yourself a lot. Add names, places and odd details.' }); }
+  }
+  score += rich;
+
+  return {
+    score: Math.max(0, Math.min(100, Math.round(score))),
+    notes,
+    breakdown: { fluency, flow, clean, rich }
+  };
+}
+
+</script>
+<script>
+/* ---- app.js ---- */
+/* ============================================================
+   YES, AND — app controller
+   ============================================================ */
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+const state = {
+  game: null,
+  duration: 60,
+  remaining: 0,
+  tick: null,
+  curveTimer: null,
+  running: false,
+  analyser: new SpeechAnalyser(),
+  filter: 'All'
+};
+
+const STORE_KEY = 'yesand.history.v1';
+const loadHistory = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch { return []; } };
+const saveHistory = (h) => localStorage.setItem(STORE_KEY, JSON.stringify(h.slice(-60)));
+
+/* ---------------- toast ---------------- */
+let toastT;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ---------------- lobby ---------------- */
+function renderFilters() {
+  $('#filters').innerHTML = CATEGORIES.map(c =>
+    `<button class="chip ${c === state.filter ? 'on' : ''}" data-cat="${c}">${c}</button>`).join('');
+  $$('#filters .chip').forEach(b => b.onclick = () => {
+    state.filter = b.dataset.cat;
+    renderFilters(); renderGames();
+  });
+}
+
+function renderGames() {
+  const list = GAMES.filter(g => state.filter === 'All' || g.cat === state.filter);
+  $('#gameGrid').innerHTML = list.map((g, i) => `
+    <button class="game-card" data-id="${g.id}" style="--d:${i * 40}ms">
+      <span class="card-emoji">${g.emoji}</span>
+      <h4>${g.name}</h4>
+      <p>${g.tag}</p>
+      <span class="cat-pill">${g.cat}</span>
+      <span class="play">Play →</span>
+    </button>`).join('');
+  $$('.game-card').forEach(c => c.onclick = () => openGame(c.dataset.id));
+}
+
+function renderStreak() {
+  const today = new Date().toDateString();
+  const n = loadHistory().filter(h => new Date(h.at).toDateString() === today).length;
+  $('#streakCount').textContent = n;
+}
+
+/* ---------------- screens ---------------- */
+function show(id) {
+  $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openGame(id) {
+  const g = GAMES.find(x => x.id === id);
+  if (!g) return;
+  state.game = g;
+  state.duration = g.durations[1] || g.durations[0];
+  resetGameUI();
+  $('#gEmoji').textContent = g.emoji;
+  $('#gName').textContent = g.name;
+  $('#gTag').textContent = g.tag;
+  $('#howToPlay').textContent = g.how;
+  $('#durationPick').innerHTML = g.durations.map(d =>
+    `<button class="chip ${d === state.duration ? 'on' : ''}" data-d="${d}">${d}s</button>`).join('');
+  $$('#durationPick .chip').forEach(b => b.onclick = () => {
+    state.duration = +b.dataset.d;
+    $$('#durationPick .chip').forEach(x => x.classList.toggle('on', x === b));
+    setTimerDisplay(state.duration, state.duration);
+  });
+  setTimerDisplay(state.duration, state.duration);
+  show('game');
+}
+
+const preRollEl = $('#preRoll');
+
+function resetGameUI() {
+  $('#stageInner').innerHTML = '';
+  preRollEl.style.display = '';
+  $('#stageInner').appendChild(preRollEl);
+  $('#curveBtn').disabled = true;
+  $('#stopBtn').disabled = true;
+  $('#curveBtn').textContent = '⚡ Curveball';
+  $('#transcript').innerHTML = '<em>Your words will appear here…</em>';
+  $('#fillerTags').innerHTML = '';
+  $('#anNote').textContent = state.analyser.supported
+    ? 'Allow mic access when prompted. Audio stays on this device.'
+    : 'No speech recognition in this browser — you’ll still get volume & pause feedback. Chrome or Edge gives full transcripts.';
+  ['statWpm', 'statWords', 'statFillers', 'statPause'].forEach((k, i) =>
+    $('#' + k).textContent = ['—', '0', '0', '0.0s'][i]);
+  $('#recDot').classList.remove('on');
+  setTimerDisplay(state.duration, state.duration);
+  buildVolBars();
+}
+
+function buildVolBars() {
+  if ($('#volBars').children.length === 28) return;
+  $('#volBars').innerHTML = Array.from({ length: 28 }, () => '<i></i>').join('');
+}
+
+/* ---------------- timer ---------------- */
+const RING_LEN = 2 * Math.PI * 52;
+$('#ringFg').style.strokeDasharray = RING_LEN;
+
+function setTimerDisplay(rem, total) {
+  $('#timerText').textContent = Math.ceil(rem);
+  const frac = Math.max(0, rem / total);
+  $('#ringFg').style.strokeDashoffset = RING_LEN * (1 - frac);
+  $('#ringFg').classList.toggle('danger', rem <= 10 && state.running);
+}
+
+/* ---------------- play ---------------- */
+async function startGame() {
+  const g = state.game;
+  preRollEl.style.display = 'none';
+  state.running = true;
+  state.remaining = state.duration;
+
+  // Open the mic alongside the countdown so a permission prompt never eats the clock,
+  // but never let a slow/blocked mic stop the game from starting.
+  $('#stageInner').innerHTML = '';
+  state.analyser.onUpdate = paintMetrics;
+  const micReady = state.analyser.start();
+  micReady.then(() => { if (state.analyser.error) $('#anNote').textContent = state.analyser.error; });
+
+  await countdown();
+  if (!state.running) { state.analyser.stop(); return; }
+  await Promise.race([micReady, new Promise(r => setTimeout(r, 2000))]);
+  if (!state.running) { state.analyser.stop(); return; }
+  if (state.analyser.error) $('#anNote').textContent = state.analyser.error;
+
+  state.analyser.markStart();
+  $('#stageInner').innerHTML = '';
+  pushPrompt(g.start(), true);
+
+  $('#curveBtn').disabled = false;
+  $('#curveBtn').textContent = '⚡ ' + (g.curveLabel || 'Curveball');
+  $('#stopBtn').disabled = false;
+  $('#recDot').classList.add('on');
+
+  const started = performance.now();
+  let lastCurve = started;
+  state.tick = setInterval(() => {
+    if (!state.running) return;
+    const el = (performance.now() - started) / 1000;
+    state.remaining = state.duration - el;
+    setTimerDisplay(Math.max(0, state.remaining), state.duration);
+    paintMetrics(state.analyser.metrics());
+
+    if (g.autoCurve && (performance.now() - lastCurve) / 1000 >= g.autoCurve && state.remaining > 4) {
+      lastCurve = performance.now();
+      fireCurve();
+    }
+    if (state.remaining <= 0) endGame();
+  }, 100);
+}
+
+function countdown() {
+  return new Promise(res => {
+    const el = document.createElement('div');
+    el.className = 'countdown';
+    $('#stageInner').appendChild(el);
+    let n = 3;
+    el.textContent = n;
+    const i = setInterval(() => {
+      n--;
+      if (!state.running) { clearInterval(i); el.remove(); return res(); }
+      el.textContent = n > 0 ? n : 'GO!';
+      el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+      if (n < 0) { clearInterval(i); el.remove(); res(); }
+    }, 700);
+  });
+}
+
+function pushPrompt(html, first = false) {
+  const wrap = document.createElement('div');
+  wrap.className = 'prompt-slot' + (first ? ' first' : ' incoming');
+  wrap.innerHTML = html;
+  const inner = $('#stageInner');
+  if (first) inner.innerHTML = '';
+  // the opening prompt stays pinned; only the last two curveballs remain below it
+  const curves = Array.from(inner.children).filter(c => !c.classList.contains('first'));
+  while (curves.length >= 2) curves.shift().remove();
+  Array.from(inner.children).forEach(c => c.classList.add('faded'));
+  inner.appendChild(wrap);
+  inner.scrollTop = inner.scrollHeight;
+}
+
+function fireCurve() {
+  if (!state.running || !state.game) return;
+  pushPrompt(state.game.curve(), !!state.game.replace);
+  blip();
+}
+
+/* small audio cue */
+function blip() {
+  try {
+    const c = new (window.AudioContext || window.webkitAudioContext)();
+    const o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.type = 'triangle'; o.frequency.value = 880;
+    g.gain.setValueAtTime(0.0001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.14, c.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.28);
+    o.start(); o.stop(c.currentTime + 0.3);
+    setTimeout(() => c.close(), 500);
+  } catch (_) {}
+}
+
+function paintMetrics(m) {
+  $('#statWpm').textContent = m.wpm || '—';
+  $('#statWords').textContent = m.words;
+  $('#statFillers').textContent = m.fillers;
+  $('#statPause').textContent = m.longestPause.toFixed(1) + 's';
+
+  const bars = $('#volBars').children;
+  const lit = Math.round(m.level * bars.length);
+  for (let i = 0; i < bars.length; i++) bars[i].className = i < lit ? 'lit' : '';
+
+  if (m.transcript) {
+    $('#transcript').textContent = m.transcript;
+    $('#transcript').scrollTop = $('#transcript').scrollHeight;
+  }
+  const tags = Object.entries(m.fillerMap).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  $('#fillerTags').innerHTML = tags.map(([w, n]) => `<span class="ftag">${w} ×${n}</span>`).join('');
+}
+
+function endGame() {
+  if (!state.running) return;
+  state.running = false;
+  clearInterval(state.tick);
+  const m = state.analyser.stop();
+  $('#recDot').classList.remove('on');
+  $('#curveBtn').disabled = true;
+  $('#stopBtn').disabled = true;
+  setTimerDisplay(0, state.duration);
+  paintMetrics(m);
+  showResults(m);
+}
+
+/* ---------------- results ---------------- */
+function showResults(m) {
+  if (!m.micOk) return showNoMicResults(m);
+  const r = scoreRun(m);
+  const titles = [
+    [90, 'Scene stealer. 🏆'], [75, 'Seriously sharp. 🔥'], [60, 'Solid improviser. 👏'],
+    [40, 'Warming up. 🙂'], [0, 'Shake it off and go again. 💪']
+  ];
+  $('#resultTitle').textContent = titles.find(t => r.score >= t[0])[1];
+  $('#resultBlurb').textContent =
+    `${state.game.name} · ${Math.round(m.seconds)}s · ${m.words} words spoken`;
+
+  $('#scoreNum').textContent = r.score;
+  const L = 2 * Math.PI * 60;
+  const fg = $('#srFg');
+  fg.style.strokeDasharray = L;
+  fg.style.strokeDashoffset = L;
+  setTimeout(() => { fg.style.strokeDashoffset = L * (1 - r.score / 100); }, 80);
+
+  $('#resGrid').innerHTML = [
+    ['Words / min', m.wpm || '—'],
+    ['Filler words', m.fillers],
+    ['Longest pause', m.longestPause.toFixed(1) + 's'],
+    ['Unique words', m.unique],
+    ['Vocab variety', Math.round(m.variety * 100) + '%'],
+    ['Talking time', Math.round(m.talkRatio * 100) + '%']
+  ].map(([k, v]) => `<div class="res-cell"><strong>${v}</strong><span>${k}</span></div>`).join('');
+
+  $('#feedback').innerHTML = r.notes.map(n =>
+    `<div class="fb ${n.good ? 'good' : 'bad'}"><span>${n.good ? '✓' : '→'}</span><p>${n.text}</p></div>`).join('')
+    + (m.transcript ? `<details class="tr-details"><summary>Read your transcript</summary><p>${m.transcript}</p></details>` : '');
+
+  const h = loadHistory();
+  h.push({ at: Date.now(), game: state.game.name, score: r.score, wpm: m.wpm, fillers: m.fillers, words: m.words, pause: +m.longestPause.toFixed(1) });
+  saveHistory(h);
+  renderStreak();
+
+  openModal('#resultsModal');
+}
+
+/* No microphone: be honest rather than inventing a score. */
+function showNoMicResults(m) {
+  $('#resultTitle').textContent = 'Round complete 🎭';
+  $('#resultBlurb').textContent = `${state.game.name} · ${Math.round(m.seconds)}s performed`;
+  $('#scoreNum').textContent = '—';
+  const L = 2 * Math.PI * 60;
+  $('#srFg').style.strokeDasharray = L;
+  $('#srFg').style.strokeDashoffset = L;
+  $('#resGrid').innerHTML = '';
+  $('#feedback').innerHTML = `
+    <div class="fb bad"><span>→</span><p><strong>No microphone, so nothing was scored.</strong>
+      The improv still counts — but to get words-per-minute, filler-word counts and pause analysis,
+      allow mic access and run it again.</p></div>
+    <div class="fb bad"><span>→</span><p>${m.error || 'Check that your browser has permission to use the microphone on this page.'}</p></div>`;
+  openModal('#resultsModal');
+}
+
+/* ---------------- stats ---------------- */
+function showStats() {
+  const h = loadHistory();
+  if (!h.length) {
+    $('#statsGrid').innerHTML = '<p class="empty">No sessions yet — go play something.</p>';
+    $('#history').innerHTML = '';
+  } else {
+    const avg = (k) => Math.round(h.reduce((s, x) => s + (x[k] || 0), 0) / h.length);
+    const best = Math.max(...h.map(x => x.score));
+    $('#statsGrid').innerHTML = [
+      ['Sessions', h.length], ['Best score', best], ['Avg score', avg('score')],
+      ['Avg wpm', avg('wpm')], ['Avg fillers', avg('fillers')], ['Total words', h.reduce((s, x) => s + x.words, 0)]
+    ].map(([k, v]) => `<div class="res-cell"><strong>${v}</strong><span>${k}</span></div>`).join('');
+    $('#history').innerHTML = h.slice().reverse().slice(0, 12).map(x => `
+      <div class="hist-row">
+        <span class="h-game">${x.game}</span>
+        <span class="h-meta">${new Date(x.at).toLocaleDateString()} · ${x.wpm} wpm · ${x.fillers} fillers</span>
+        <span class="h-score ${x.score >= 70 ? 'hi' : x.score >= 45 ? 'mid' : 'lo'}">${x.score}</span>
+      </div>`).join('');
+  }
+  openModal('#statsModal');
+}
+
+/* ---------------- modals ---------------- */
+function openModal(sel) { $(sel).classList.add('open'); }
+function closeModals() { $$('.modal-back').forEach(m => m.classList.remove('open')); }
+
+/* ---------------- mic test ---------------- */
+async function micTest() {
+  const el = $('#micStatus');
+  el.textContent = 'Requesting microphone…';
+  el.className = 'mic-status show';
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+    s.getTracks().forEach(t => t.stop());
+    el.innerHTML = `✅ Mic ready.${new SpeechAnalyser().supported
+      ? ' Speech recognition supported — you’ll get full transcripts.'
+      : ' ⚠️ No speech recognition in this browser (use Chrome/Edge for transcripts).'}`;
+    el.className = 'mic-status show ok';
+  } catch (e) {
+    el.textContent = '❌ Microphone blocked. Allow mic access in your browser settings to get speech analysis.';
+    el.className = 'mic-status show bad';
+  }
+}
+
+/* ---------------- wiring ---------------- */
+$('#startBtn').onclick = startGame;
+$('#stopBtn').onclick = endGame;
+$('#curveBtn').onclick = fireCurve;
+$('#backBtn').onclick = () => { if (state.running) { state.running = false; clearInterval(state.tick); state.analyser.stop(); } closeModals(); show('lobby'); };
+$('#brandHome').onclick = () => $('#backBtn').click();
+$('#randomGameBtn').onclick = () => openGame(pick(GAMES).id);
+$('#micTestBtn').onclick = micTest;
+$('#statsBtn').onclick = showStats;
+$('#helpBtn').onclick = () => openModal('#helpModal');
+$('#clearStats').onclick = () => { localStorage.removeItem(STORE_KEY); renderStreak(); showStats(); toast('History cleared'); };
+$('#closeResults').onclick = closeModals;
+$('#againBtn').onclick = () => { closeModals(); resetGameUI(); startGame(); };
+$('#nextGameBtn').onclick = () => { closeModals(); openGame(pick(GAMES.filter(g => g.id !== state.game.id)).id); };
+$$('.modal-close').forEach(b => b.onclick = closeModals);
+$$('.modal-back').forEach(m => m.onclick = (e) => { if (e.target === m) closeModals(); });
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModals();
+  if (e.code === 'Space' && $('#game').classList.contains('active') && !$$('.modal-back.open').length) {
+    e.preventDefault();
+    if (state.running) fireCurve();
+    else if (preRollEl.isConnected && preRollEl.style.display !== 'none') startGame();
+  }
+});
+
+renderFilters();
+renderGames();
+renderStreak();
+buildVolBars();
+
+</script>
+</body>
+</html>
